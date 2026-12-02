@@ -8,6 +8,12 @@ const categoryInput = document.getElementById("categoryInput");
 const getJokeBtn = document.getElementById("getJokeBtn");
 const jokeResult = document.getElementById("jokeResult");
 
+const addJokeForm = document.getElementById("addJokeForm");
+const newJokeCategory = document.getElementById("newJokeCategory");
+const newJokeText = document.getElementById("newJokeText");
+const newJokeResponse = document.getElementById("newJokeResponse");
+const addJokeStatus = document.getElementById("addJokeStatus");
+
 getCategoriesBtn.addEventListener("click", async () => {
   const res = await fetch(`${API_BASE}/jokebook/categories`);
   const categories = await res.json();
@@ -16,11 +22,22 @@ getCategoriesBtn.addEventListener("click", async () => {
 
 getJokeBtn.addEventListener("click", async () => {
   const category = categoryInput.value.trim();
-  const res = await fetch(
-    `${API_BASE}/jokebook/joke/${encodeURIComponent(category)}`,
-  );
+  const res = await fetch(`${API_BASE}/jokebook/joke/${encodeURIComponent(category)}`);
   const data = await res.json();
-  jokeResult.textContent = data.error
-    ? data.error
-    : `${data.joke} — ${data.response}`;
+  jokeResult.textContent = data.error ? data.error : `${data.joke} — ${data.response}`;
+});
+
+addJokeForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const category = newJokeCategory.value;
+  const res = await fetch(`${API_BASE}/jokebook/joke/${encodeURIComponent(category)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      joke: newJokeText.value,
+      response: newJokeResponse.value,
+    }),
+  });
+  const data = await res.json();
+  addJokeStatus.textContent = data.message || data.error;
 });

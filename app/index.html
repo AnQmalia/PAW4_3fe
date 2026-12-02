@@ -7,6 +7,7 @@
     <title>repl.it</title>
   </head>
   <body>
+
     <div>
       <button id="getCategoriesBtn" type="button">Pobierz kategorie</button>
       <ul id="categoriesList"></ul>
@@ -21,6 +22,32 @@
     </div>
 
     <div id="jokeResult"></div>
+
+    <hr />
+
+    <form id="addJokeForm">
+      <div>
+        <label for="newJokeCategory">Kategoria:</label>
+        <select id="newJokeCategory" name="category">
+          <option value="funnyJoke">funnyJoke</option>
+          <option value="lameJoke">lameJoke</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="newJokeText">Tekst żartu:</label>
+        <input id="newJokeText" name="joke" type="text" required />
+      </div>
+
+      <div>
+        <label for="newJokeResponse">Odpowiedź:</label>
+        <input id="newJokeResponse" name="response" type="text" required />
+      </div>
+
+      <button type="submit">Dodaj żart</button>
+    </form>
+
+    <div id="addJokeStatus"></div>
 
     <script src="script.js"></script>
   </body>
