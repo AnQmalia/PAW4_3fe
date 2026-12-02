@@ -1,29 +1,133 @@
-const express = require('express');
+"use strict";
+
+import express from "express";
+
 const app = express();
 
-// define endpoint for exercise 4 here
-app.get('/hello/name', (req, res) => {
-  const { first, last } = req.query;
+app.use(express.json());
 
-  // check for required parameters
-  if (!first || !last) {
-    const missingParams = [];
-    if (!first) {
-      missingParams.push('first');
-    }
-    if (!last) {
-      missingParams.push('last');
-    }
-    const errorMessage = `Missing Required GET parameters: ${missingParams.join(', ')}`;
-    return res.status(400).send(errorMessage);
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
+
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  next();
+});
+
+let categories = ["funnyJoke", "lameJoke"];
+
+let funnyJoke = [
+  {
+    joke: "Dlaczego komputer poszedł do lekarza?",
+
+    response: "Bo złapał wirusa!",
+  },
+
+  {
+    joke: "Dlaczego komputer nie może być głodny?",
+
+    response: "Bo ma pełen dysk!",
+  },
+
+  {
+    joke: "Co mówi jeden bit do drugiego?",
+
+    response: "„Trzymaj się, zaraz się przestawiamy!”",
+  },
+];
+
+let lameJoke = [
+  {
+    joke: "Dlaczego programiści preferują noc?",
+
+    response: "Bo w nocy jest mniej bugów do łapania!",
+  },
+
+  {
+    joke: "Jak nazywa się bardzo szybki programista?",
+
+    response: "Błyskawiczny kompilator!",
+  },
+];
+
+function getJokes(category) {
+  let number = 0;
+
+  if (category === "funnyJoke") {
+    number = funnyJoke.length;
+
+    return funnyJoke[Math.floor(Math.random() * number)];
+  } else {
+    number = lameJoke.length;
+
+    return lameJoke[Math.floor(Math.random() * number)];
+  }
+}
+
+app.get("/jokebook/categories", function (req, res) {
+  res.json(categories);
+});
+
+app.get("/jokebook/joke/:category", function (req, res) {
+  if (
+    req.params["category"] === "funnyJoke" ||
+    req.params["category"] === "lameJoke"
+  ) {
+    res.json(getJokes(req.params["category"]));
+  } else {
+    res
+      .status(400)
+      .json({ error: "no jokes for category " + req.params["category"] });
+  }
+});
+
+// Dane przechowywane są w pamięci operacyjnej (RAM) procesu Node.js
+// POST - dodawanie nowego żartu
+app.post("/jokebook/joke/:category", function (req, res) {
+  const category = req.params.category;
+  const { joke, response } = req.body ?? {};
+
+  // Sprawdzenie kategorii
+  if (category !== "funnyJoke" && category !== "lameJoke") {
+    return res.status(400).json({
+      error: "no jokes for category " + category,
+    });
   }
 
-  // send greeting
-  const message = `Hello ${first} ${last}`;
-  res.type('text').send(message);
+  // Sprawdzenie danych JSON
+  if (
+    typeof joke !== "string" ||
+    !joke.trim() ||
+    typeof response !== "string" ||
+    !response.trim()
+  ) {
+    return res.status(400).json({
+      error: "joke and response must be non-empty strings",
+    });
+  }
+
+  const newJoke = { joke, response };
+
+  // Dodanie żartu do odpowiedniej tablicy
+  if (category === "funnyJoke") {
+    funnyJoke.push(newJoke);
+  } else {
+    lameJoke.push(newJoke);
+  }
+
+  return res.status(201).json({
+    message: "Joke added successfully",
+  });
 });
 
-// start the server
-app.listen(3000, () => {
-  console.log('Server started on port 3000');
+app.use(express.static("public"));
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found" });
 });
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT);

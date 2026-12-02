@@ -1,13 +1,27 @@
 <!DOCTYPE html>
- <html>
-   <head>
-     <meta charset="utf-8">
-     <meta name="viewport" content="width=device-width">
-     <link rel="stylesheet" href="style.css"/>
-     <title>repl.it</title>   
-   </head>
-   <body>
-  
-     <script src="script.js"></script>
-   </body>
- </html> 
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="style.css" />
+    <title>repl.it</title>
+  </head>
+  <body>
+    <div>
+      <button id="getCategoriesBtn" type="button">Pobierz kategorie</button>
+      <ul id="categoriesList"></ul>
+    </div>
+
+    <hr />
+
+    <div>
+      <label for="categoryInput">Kategoria:</label>
+      <input id="categoryInput" type="text" value="funnyJoke" placeholder="np. funnyJoke lub lameJoke" />
+      <button id="getJokeBtn" type="button">Pobierz losowy żart</button>
+    </div>
+
+    <div id="jokeResult"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
