@@ -16,7 +16,7 @@ app.use((req, res, next) => {
   if (req.method === "OPTIONS") {
     return res.sendStatus(204);
   }
-  
+
   next();
 });
 
@@ -72,6 +72,13 @@ function getJokes(category) {
 
 app.get("/jokebook/categories", function (req, res) {
   res.json(categories);
+});
+
+app.get("/jokebook/stats", (req, res) => {
+  res.json({
+    funnyJoke: funnyJoke.length,
+    lameJoke: lameJoke.length,
+  });
 });
 
 app.get("/jokebook/joke/:category", function (req, res) {

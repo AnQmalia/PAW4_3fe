@@ -7,7 +7,6 @@
     <title>repl.it</title>
   </head>
   <body>
-
     <div>
       <button id="getCategoriesBtn" type="button">Pobierz kategorie</button>
       <ul id="categoriesList"></ul>
@@ -48,6 +47,21 @@
     </form>
 
     <div id="addJokeStatus"></div>
+
+    <hr />
+
+    <div>
+      <button id="statsBtn" type="button">Pokaż statystyki</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Kategoria</th>
+            <th>Liczba żartów</th>
+          </tr>
+        </thead>
+        <tbody id="statsBody"></tbody>
+      </table>
+    </div>
 
     <script src="script.js"></script>
   </body>

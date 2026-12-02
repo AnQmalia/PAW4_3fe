@@ -14,6 +14,9 @@ const newJokeText = document.getElementById("newJokeText");
 const newJokeResponse = document.getElementById("newJokeResponse");
 const addJokeStatus = document.getElementById("addJokeStatus");
 
+const statsBtn = document.getElementById("statsBtn");
+const statsBody = document.getElementById("statsBody");
+
 getCategoriesBtn.addEventListener("click", async () => {
   const res = await fetch(`${API_BASE}/jokebook/categories`);
   const categories = await res.json();
@@ -40,4 +43,12 @@ addJokeForm.addEventListener("submit", async (event) => {
   });
   const data = await res.json();
   addJokeStatus.textContent = data.message || data.error;
+});
+
+statsBtn.addEventListener("click", async () => {
+  const res = await fetch(`${API_BASE}/jokebook/stats`);
+  const stats = await res.json();
+  statsBody.innerHTML = Object.entries(stats)
+    .map(([category, count]) => `<tr><td>${category}</td><td>${count}</td></tr>`)
+    .join("");
 });
