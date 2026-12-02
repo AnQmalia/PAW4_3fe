@@ -16,7 +16,7 @@ app.use((req, res, next) => {
   if (req.method === "OPTIONS") {
     return res.sendStatus(204);
   }
-
+  
   next();
 });
 
@@ -79,6 +79,27 @@ app.get("/jokebook/stats", (req, res) => {
     funnyJoke: funnyJoke.length,
     lameJoke: lameJoke.length,
   });
+});
+
+app.get("/jokebook/search", (req, res) => {
+  const word = typeof req.query.word === "string" ? req.query.word.trim().toLowerCase() : "";
+
+  if (!word) {
+    return res.json([]);
+  }
+
+  const allJokes = [
+    ...funnyJoke.map((item) => ({ category: "funnyJoke", ...item })),
+    ...lameJoke.map((item) => ({ category: "lameJoke", ...item })),
+  ];
+
+  const matches = allJokes.filter(
+    (item) =>
+      item.joke.toLowerCase().includes(word) ||
+      item.response.toLowerCase().includes(word)
+  );
+
+  return res.json(matches);
 });
 
 app.get("/jokebook/joke/:category", function (req, res) {

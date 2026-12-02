@@ -17,6 +17,10 @@ const addJokeStatus = document.getElementById("addJokeStatus");
 const statsBtn = document.getElementById("statsBtn");
 const statsBody = document.getElementById("statsBody");
 
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchResults = document.getElementById("searchResults");
+
 getCategoriesBtn.addEventListener("click", async () => {
   const res = await fetch(`${API_BASE}/jokebook/categories`);
   const categories = await res.json();
@@ -50,5 +54,20 @@ statsBtn.addEventListener("click", async () => {
   const stats = await res.json();
   statsBody.innerHTML = Object.entries(stats)
     .map(([category, count]) => `<tr><td>${category}</td><td>${count}</td></tr>`)
+    .join("");
+});
+
+searchBtn.addEventListener("click", async () => {
+  const word = searchInput.value.trim();
+  const res = await fetch(`${API_BASE}/jokebook/search?word=${encodeURIComponent(word)}`);
+  const results = await res.json();
+
+  if (!Array.isArray(results) || results.length === 0) {
+    searchResults.innerHTML = "<li>Brak żartów pasujących do wyszukiwania</li>";
+    return;
+  }
+
+  searchResults.innerHTML = results
+    .map((item) => `<li>[${item.category}] ${item.joke} — ${item.response}</li>`)
     .join("");
 });
